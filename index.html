@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>trialnerror.in</title>
+  <style>
+    :root{
+      --bg:#0b0e13;
+      --fg:#e6e8ef;
+      --muted:#9aa3b2;
+      --ok:#38d39f;
+      --warn:#ffb84d;
+      --err:#ff5a5f;
+      --accent:#7aa2ff;
+      --grid:rgba(255,255,255,0.06);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--fg);
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(122,162,255,.12), rgba(0,0,0,0) 60%),
+                  radial-gradient(1200px 600px at 10% 110%, rgba(56,211,159,.12), rgba(0,0,0,0) 60%),
+                  var(--bg);
+      background-attachment: fixed;
+    }
+
+    /* Subtle grid to suggest iteration and sketching */
+    body::before{
+      content:"";
+      position:fixed; inset:0; pointer-events:none;
+      background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px),
+                        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(1200px 800px at 50% 50%, black 50%, transparent 90%);
+    }
+
+    .wrap{
+      min-height:100dvh; display:grid; place-items:center; padding:4rem 1.25rem;
+    }
+
+    .card{
+      position:relative;
+      width:min(900px, 92vw);
+      padding:3.5rem 2rem 2.5rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:28px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35), inset 0 0 30px rgba(255,255,255,0.03);
+      overflow:hidden;
+    }
+
+    /* Doodles that echo "trial → error → refine" */
+    .card::before, .card::after{
+      content:""; position:absolute; pointer-events:none; filter:blur(0.2px);
+    }
+    .card::before{
+      top:18px; left:18px; right:auto; width:82px; height:82px;
+      border:2px dashed var(--muted); border-radius:12px; opacity:.5;
+      transform: rotate(-6deg);
+    }
+    .card::after{
+      bottom:-20px; right:-20px; width:220px; height:220px; opacity:.18;
+      background: radial-gradient(closest-side, var(--accent), transparent 70%);
+      border-radius:50%;
+    }
+
+    h1{
+      margin:0 0 .75rem 0;
+      font-weight:900; line-height:0.95; letter-spacing:-0.02em;
+      font-size: clamp(2.6rem, 8vw, 6rem);
+      background: linear-gradient(90deg, var(--fg), #dfe3ff 30%, #cfe9ff 60%, var(--fg));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(122,162,255,0.15));
+    }
+
+    .domain{ opacity:.8; font-weight:600; font-size: clamp(0.9rem, 2.2vw, 1.1rem); letter-spacing: .08em; text-transform:uppercase; }
+
+    .tagline{ margin-top:.6rem; color:var(--muted); font-size: clamp(1rem, 2.8vw, 1.35rem); }
+
+    /* Animated meaning: the word after the arrow keeps changing → like trying, failing, learning */
+    .loop{
+      display:inline-grid; position:relative; width:8.5ch; height:1.2em; overflow:hidden; vertical-align:baseline;
+    }
+    .loop span{ grid-area:1/1; opacity:0; transform: translateY(100%);
+      animation: cycle 12s infinite;
+    }
+    .loop span:nth-child(1){ animation-delay:0s }
+    .loop span:nth-child(2){ animation-delay:3s }
+    .loop span:nth-child(3){ animation-delay:6s }
+    .loop span:nth-child(4){ animation-delay:9s }
+
+    @keyframes cycle{
+      0%{opacity:0; transform:translateY(100%)}
+      5%{opacity:1; transform:translateY(0)}
+      25%{opacity:1; transform:translateY(0)}
+      30%{opacity:0; transform:translateY(-100%)}
+      100%{opacity:0; transform:translateY(-100%)}
+    }
+
+    /* Try marks: check and cross stickers that breathe */
+    .stickers{
+      display:flex; gap:12px; flex-wrap:wrap; margin-top:1.25rem; opacity:.95;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px; padding:.5rem .8rem;
+      border-radius:999px; font-size:.9rem; font-weight:600; letter-spacing:.01em;
+      background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(4px);
+      animation: floaty 6s ease-in-out infinite;
+    }
+    .pill .dot{ width:8px; height:8px; border-radius:50%; }
+    .ok .dot{ background:var(--ok) } .ok{ box-shadow:0 0 0 2px rgba(56,211,159,.15) inset }
+    .warn .dot{ background:var(--warn) } .warn{ box-shadow:0 0 0 2px rgba(255,184,77,.12) inset }
+    .err .dot{ background:var(--err) } .err{ box-shadow:0 0 0 2px rgba(255,90,95,.12) inset }
+
+    .pill:nth-child(1){ animation-delay:0s }
+    .pill:nth-child(2){ animation-delay:.8s }
+    .pill:nth-child(3){ animation-delay:1.6s }
+
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0) }
+      50%{ transform: translateY(-4px) }
+    }
+
+    /* Bottom footer */
+    footer{
+      margin-top:2.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+      color:var(--muted); font-size:.95rem;
+      border-top:1px dashed rgba(255,255,255,0.15); padding-top:1rem;
+    }
+    .madeof{display:flex; gap:.75rem; flex-wrap:wrap; align-items:center}
+    .chip{
+      padding:.35rem .6rem; border-radius:10px; border:1px dashed rgba(255,255,255,0.2);
+      background:rgba(255,255,255,0.03)
+    }
+
+    /* Accessibility helpers */
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .sr-only{ position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px, 1px, 1px, 1px); white-space:nowrap; }
+
+    @media (max-width:520px){
+      .card{ padding:2.2rem 1.25rem 1.6rem; border-radius:22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-labelledby="brand">
+      <div class="domain">trialnerror.in</div>
+      <h1 id="brand" aria-label="trial and error dot in">trial<span style="opacity:.5">n</span>error<span style="opacity:.6">.in</span></h1>
+      <p class="tagline">
+        build → break → learn → <span class="loop" aria-live="polite">
+          <span>iterate</span>
+          <span>refactor</span>
+          <span>debug</span>
+          <span>ship</span>
+        </span>
+      </p>
+
+      <div class="stickers" aria-label="status chips that hint the process of trial and error">
+        <div class="pill warn" title="Attempt #1">
+          <span class="dot" aria-hidden="true"></span>
+          draft v1 — hmm
+        </div>
+        <div class="pill err" title="Attempt #2">
+          <span class="dot" aria-hidden="true"></span>
+          fail fast
+        </div>
+        <div class="pill ok" title="Attempt #3">
+          <span class="dot" aria-hidden="true"></span>
+          better now
+        </div>
+      </div>
+
+      <footer>
+        <div class="madeof">
+          <span class="chip">▲ experiments</span>
+          <span class="chip">✖ errors</span>
+          <span class="chip">✔ insights</span>
+          <span class="chip">↺ iteration</span>
+        </div>
+        <div>
+          <span class="sr-only">Contact:</span>
+          <a href="mailto:hello@trialnerror.in" aria-label="Email hello at trial n error dot in">hello@trialnerror.in</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
