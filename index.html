@@ -28,7 +28,6 @@
       background-attachment: fixed;
     }
 
-    /* Subtle grid to suggest iteration and sketching */
     body::before{
       content:"";
       position:fixed; inset:0; pointer-events:none;
@@ -53,7 +52,6 @@
       overflow:hidden;
     }
 
-    /* Doodles that echo "trial → error → refine" */
     .card::before, .card::after{
       content:""; position:absolute; pointer-events:none; filter:blur(0.2px);
     }
@@ -72,16 +70,20 @@
       margin:0 0 .75rem 0;
       font-weight:900; line-height:0.95; letter-spacing:-0.02em;
       font-size: clamp(2.6rem, 8vw, 6rem);
-      background: linear-gradient(90deg, var(--fg), #dfe3ff 30%, #cfe9ff 60%, var(--fg));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 4px 18px rgba(122,162,255,0.15));
+      color:var(--fg);
+      text-shadow: 0 0 10px rgba(122,162,255,0.2);
+    }
+
+    .highlight-n {
+      color: var(--accent);
+      text-shadow: 0 0 12px rgba(122,162,255,0.4);
+      font-weight: 900;
     }
 
     .domain{ opacity:.8; font-weight:600; font-size: clamp(0.9rem, 2.2vw, 1.1rem); letter-spacing: .08em; text-transform:uppercase; }
 
     .tagline{ margin-top:.6rem; color:var(--muted); font-size: clamp(1rem, 2.8vw, 1.35rem); }
 
-    /* Animated meaning: the word after the arrow keeps changing → like trying, failing, learning */
     .loop{
       display:inline-grid; position:relative; width:8.5ch; height:1.2em; overflow:hidden; vertical-align:baseline;
     }
@@ -101,7 +103,6 @@
       100%{opacity:0; transform:translateY(-100%)}
     }
 
-    /* Try marks: check and cross stickers that breathe */
     .stickers{
       display:flex; gap:12px; flex-wrap:wrap; margin-top:1.25rem; opacity:.95;
     }
@@ -126,7 +127,6 @@
       50%{ transform: translateY(-4px) }
     }
 
-    /* Bottom footer */
     footer{
       margin-top:2.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
       color:var(--muted); font-size:.95rem;
@@ -138,7 +138,6 @@
       background:rgba(255,255,255,0.03)
     }
 
-    /* Accessibility helpers */
     a { color: var(--accent); text-underline-offset: 3px; }
     .sr-only{ position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px, 1px, 1px, 1px); white-space:nowrap; }
 
@@ -151,7 +150,7 @@
   <main class="wrap">
     <section class="card" aria-labelledby="brand">
       <div class="domain">trialnerror.in</div>
-      <h1 id="brand" aria-label="trial and error dot in">trial<span style="opacity:.5">n</span>error<span style="opacity:.6">.in</span></h1>
+      <h1 id="brand" aria-label="trial and error dot in">trial<span class="highlight-n">n</span>error<span style="opacity:.6">.in</span></h1>
       <p class="tagline">
         build → break → learn → <span class="loop" aria-live="polite">
           <span>iterate</span>
